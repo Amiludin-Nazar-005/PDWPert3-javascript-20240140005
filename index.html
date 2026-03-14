@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT. Dian Material - Praktikum JavaScript</title>
+
+    <!-- 1. CSS EKSTERNAL -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 2. CSS INTERNAL -->
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 5px solid #00d2ff;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn-cta {
+            background-color: #00d2ff;
+            color: #0f2027;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            margin: 5px;
+        }
+
+        .btn-cta:active {
+            transform: scale(0.95);
+            background-color: #00a8cc;
+        }
+
+        /* Section Styling */
+        .section-title {
+            text-align: center;
+            color: #0f2027;
+            margin-bottom: 40px;
+            font-size: 2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #00d2ff;
+        }
+
+        /* Form Styling */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00d2ff;
+        }
+
+        /* PRATIKAUM JS SECTION */
+        .js-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 80px 20px;
+        }
+
+        .js-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .js-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .js-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header style="background-color: white; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100;">
+        <div style="font-size: 24px; font-weight: bold; color: #0f2027;">
+            PT. DIAN<span style="color: #00d2ff;">MATERIAL</span>
+        </div>
+        <nav>
+            <a href="#home" style="text-decoration: none; color: #333; margin-left: 20px; font-weight: 500; transition: 0.3s;">Beranda</a>
+            <a href="#about" style="text-decoration: none; color: #333; margin-left: 20px; font-weight: 500; transition: 0.3s;">Tentang</a>
+            <a href="#services" style="text-decoration: none; color: #333; margin-left: 20px; font-weight: 500; transition: 0.3s;">Layanan</a>
+            <a href="#Pusat Informasi" style="text-decoration: none; color: #333; margin-left: 20px; font-weight: 500; transition: 0.3s;">Pusat Infromasi</a>
+            <a href="#contact" style="text-decoration: none; color: #333; margin-left: 20px; font-weight: 500; transition: 0.3s;">Kontak</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <h1 class="hero-title">Pembangunan Tak Terbatas</h1>
+        <p class="hero-subtitle">Kami membantu proyek Anda berkembang dengan memberikan material bangunan dan material tambang.</p>
+        <button class="btn-cta" onclick="sapaPengunjung()">Hubungi Kami</button>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="padding: 80px 20px; max-width: 1000px; margin: 0 auto; text-align: center;">
+        <h2 class="section-title">Tentang Pendiri</h2>
+        
+        <div style="display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap;">
+            <img 
+                src="foto profil.jpeg" 
+                alt="Foto Pendiri" 
+                style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 5px solid #f0f0f0; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"
+            >
+            <div style="text-align: left; max-width: 500px;">
+                <h3 style="margin-top: 0; color: #0f2027;">Pria Papua</h3>
+                <p style="color: #666; line-height: 1.6;">
+                    Seperti pembangunan yang butuh pondasi kuat dan pertambangan yang menggali sampai ke dalam bumi, 
+                    begitu juga perasaanku padamu. Semakin dalam aku mengenalmu,
+                    semakin aku sadar bahwa kamu adalah alasan kenapa aku ingin membangun masa depan yang kokoh.
+                </p>
+                <p style="color: #00d2ff; font-weight: bold;">CEO & Mine Owner</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" style="background-color: #f4f6f8; padding: 80px 20px;">
+        <h2 class="section-title">Layanan Kami</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🗻</div>
+                <h3>Material Tambang</h3>
+                <p style="color: #666; margin-top: 10px;">Menyediakan kebutuhan matrial proyek yang terjamin kualitas nya.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Mobile Apps</h3>
+                <p style="color: #666; margin-top: 10px;">Aplikasi mobile untuk Android dan iOS yang user-friendly.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏭</div>
+                <h3>Sektor Industri</h3>
+                <p style="color: #666; margin-top: 10px;">Siap membantu di segala Sektor Industri kecil maupun besar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRATIKAUM JAVASCRIPT SECTION (BARU - SESUAI TUGAS) -->
+    <section id="Pusat Informasi" class="js-section">
+        <div class="js-container">
+            <h2 class="section-title">📚 Pusat Infromasi</h2>
+            
+            <!-- 3. INTERNAL JAVASCRIPT (Gambar 4.10) -->
+            <div class="js-card">
+                <h3 style="color: #0f2027; margin-bottom: 15px;">1. Profil Perusahaan</h3>
+                <p style="color: #666; margin-bottom: 20px;">
+                    Tekan tombol dibawah ini untuk menampilkan Profil Perusahaan
+                </p>
+                <script>
+                    // INTERNAL JAVASCRIPT - Alert berbeda sesuai tugas
+                    function internalAlert() {
+                        alert("Seperti tambang yang menyimpan kekayaan di dalam bumi, kami percaya setiap hal berharga membutuhkan proses untuk ditemukan. Perusahaan ini dibangun dari fondasi dedikasi, kepercayaan, dan semangat untuk menciptakan sesuatu yang kokoh dan bernilai PT. Dian Material\nFungsi ini ditulis langsung di HTML!");
+                    }
+                </script>
+                <button class="btn-cta" onclick="internalAlert()">Click</button>
+            </div>
+
+            <!-- 4. EKSTERNAL JAVASCRIPT (Gambar 4.11) -->
+            <div class="js-card">
+                <h3 style="color: #0f2027; margin-bottom: 15px;">2. Visi & Komitmen</h3>
+                <p style="color: #666; margin-bottom: 20px;">
+                    Tekan tombol dibawah ini untuk menampilkan Visi & Komitmen
+                </p>
+                <!-- EKSTERNAL JAVASCRIPT PANGGILAN -->
+                <script src="script.js"></script>
+                <button class="btn-cta" onclick="eksternalAlert()">Click</button>
+            </div>
+
+            <!-- 5. FUNGSI-FUNGSI JAVASCRIPT -->
+            <div class="js-card">
+                <h3 style="color: #0f2027; margin-bottom: 15px;">3. Jam Operasional dan Informasi</h3>
+                <p style="color: #666; margin-bottom: 20px;">
+                    Tekan tombol dibawah ini untuk menampilkan Tanggal, Waktu, Nama dan Infromasi lengkap 
+                </p>
+                <div class="js-buttons">
+                    <button class="btn-cta" onclick="tampilkanTanggal()">📅 Tanggal</button>
+                    <button class="btn-cta" onclick="tampilkanWaktu()">🕐 Waktu</button>
+                    <button class="btn-cta" onclick="tampilkanNama()">👤 Nama</button>
+                    <button class="btn-cta" onclick="tampilkanInfoLengkap()">ℹ️ Info Lengkap</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="padding: 80px 20px; max-width: 1000px; margin: 0 auto;">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <div class="contact-form">
+            <form onsubmit="kirimPesan(event)">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" placeholder="Masukkan nama Anda" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Masukkan email Anda" required>
+                </div>
+                <div class="form-group">
+                    <label>Pesan</label>
+                    <textarea rows="5" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                </div>
+                <button type="submit" class="btn-cta" style="width: 100%;">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background-color: #0f2027; color: white; padding: 40px 20px; text-align: center; margin-top: 50px;">
+        <p>&copy; 2023 PT. Dian Material. All Rights Reserved.</p>
+        <p style="font-size: 12px; color: #888;">Jl. Tugu Amban, Papua Barat, Manokwari Barat</p>
+    </footer>
+
+    <!-- JAVASCRIPT UTAMA WEBSITE -->
+    <script>
+        function sapaPengunjung() {
+            alert("Terima kasih telah menghubungi PT. Dian Material! Tim kami akan segera menghubungi Anda.");
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function kirimPesan(event) {
+            event.preventDefault();
+            alert("Pesan Anda telah terkirim! Kami akan segera membalas.");
+            event.target.reset();
+        }
+    </script>
+
+</body>
+</html>

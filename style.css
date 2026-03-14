@@ -1,0 +1,77 @@
+/* 1. CSS EKSTERNAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Efek saat link navigasi di-hover */
+nav a:hover {
+    color: #00d2ff !important;
+}
+
+/* Efek saat link navigasi diklik (Active) */
+nav a:active {
+    transform: scale(0.95);
+}
+
+/* RESPONSIVE DESIGN (Agar bagus di HP) */
+@media screen and (max-width: 768px) {
+    /* Header */
+    header {
+        flex-direction: column;
+        padding: 15px 20px;
+    }
+    
+    nav {
+        margin-top: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        padding: 60px 20px;
+    }
+
+    .hero-title {
+        font-size: 2rem; /* Ukuran font lebih kecil di HP */
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    /* About Section */
+    #about {
+        padding: 40px 20px;
+    }
+
+    #about h2 {
+        font-size: 1.5rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+        grid-template-columns: 1fr; /* 1 kolom di HP */
+    }
+
+    /* Contact Form */
+    .contact-form {
+        padding: 20px;
+    }
+}
